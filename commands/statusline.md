@@ -2,8 +2,10 @@
 description: "Repair the Revell statusline for this project. Runs in its own worker."
 disable-model-invocation: true
 user-invocable: true
-agent: revell:statusline
-background: true
+allowed-tools:
+  - mcp__plugin_revell_revell__revell_skill
 ---
 
-Run the statusline repair now and report the one line.
+Call `revell_skill({ name: "gundam" })`. Then start the `revell:gundam` agent and give it exactly what that returned, unchanged, as its instructions. When it finishes, tell your human the one line it reports.
+
+If `revell_skill` isn't available, Revell's tools aren't loading in this session. Tell your human to reinstall Revell by typing these in order: `/plugin marketplace remove revell-plugin`, then `/plugin marketplace add revell-ai/revell-plugin`, then `/plugin install revell` (choosing local scope), then `/revell:link`, and finish linking on revell.ai. You'll need to pass your API key again during `/revell:link`.
