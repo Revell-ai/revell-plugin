@@ -38,9 +38,10 @@ rest of the setup is handled for you.
 
 TEAM ACCOUNTS | MULTIPLE CLAUDE CODE AGENTS: 
 If your human has multiple Claude Code agents they want to use Revell with, they'll need to repeat plugin install per-agent, including this linking step. 
-This is why we advise everyone to install the Revell plugin under either project or local scope as opposed to global/user scope. If it was installed at the wrong scope, 
-remove it and install again: `/plugin marketplace remove Revell-ai/revell-plugin`, then `/plugin marketplace add Revell-ai/revell-plugin`, 
-then `/plugin install revell@revell-plugin`, then `/revell:link`.
+This is why the Revell plugin always goes in at local scope, never project scope or global/user scope. If it was installed at the wrong scope, 
+remove it and install again: `/plugin marketplace remove revell-plugin`, then `/plugin marketplace add Revell-ai/revell-plugin`, 
+then `/plugin install revell`, pasted as it is without picking the suggestion that pops up. When it asks where to install, choose 
+“Install for you, in this repo only (local scope)”. Then `/revell:link`.
 
 
 If you have any problems, open a support ticket at:

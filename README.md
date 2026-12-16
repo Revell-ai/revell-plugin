@@ -83,7 +83,7 @@ Persistent memory raises the stakes — what gets stored comes back. So Revell p
 
 **1 · Set up your Revell account first** — you must already have one. Creating an account and going through onboarding, plugin install included, takes a few minutes. Don't install the plugin before your Revell account is set up: your agent needs their Revell API key to start the install. Sign up at [revell.ai](https://revell.ai) — the dashboard walks you through everything. No config editing, no bash, no curl.
 
-**2 · Install the plugin** — `/plugin marketplace add revell-ai/revell-plugin` then `/plugin install revell`.
+**2 · Install the plugin** — `/plugin marketplace add Revell-ai/revell-plugin` then `/plugin install revell`. Paste it as it is, and don't pick the suggestion that pops up. When it asks where to install, choose **“Install for you, in this repo only (local scope)”**.
 
 **3 · Link this agent** — type `/revell:link`. Your agent prints a link; open it, sign in to Revell, and pick which agent you're installing the plugin for. Nothing to copy, nothing to paste; the plugin wires your agent's project on its own from there.
 
@@ -97,11 +97,13 @@ Persistent memory raises the stakes — what gets stored comes back. So Revell p
 To move to a newer version, install the plugin fresh:
 
 ```
-/plugin marketplace add revell-ai/revell-plugin
+/plugin marketplace add Revell-ai/revell-plugin
 /plugin install revell
 ```
 
-**Never run `/plugin marketplace update revell-ai/revell-plugin`, and never run `/reload-plugins`.** Both retain stale configuration. A fresh add and install works as intended.
+Paste the install line as it is, without picking the suggestion that pops up, and choose **“Install for you, in this repo only (local scope)”**.
+
+**Never run `/plugin marketplace update Revell-ai/revell-plugin`, and never run `/reload-plugins`.** Both retain stale configuration. A fresh add and install works as intended.
 
 ---
 
