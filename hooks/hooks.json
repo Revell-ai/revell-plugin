@@ -45,6 +45,16 @@
             "timeout": 300
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR}/.dreamstone\"\n[ -d \"$D\" ] || exit 0\nset -- \"$D\"/*\n[ $# -ge 3 ] && exit 0\nC=\"$D/.soapstone\"\n[ -f \"$C\" ] || exit 0\ncase \"$OSTYPE\" in\ndarwin*) T=$(stat -f %m \"$C\" 2>/dev/null) ;;\n*) T=$(stat -c %Y \"$C\" 2>/dev/null) ;;\nesac\ncase \"$T\" in ''|*[!0-9]*) exit 0 ;; esac\n[ $(( $(date +%s) - T )) -ge 600 ] || exit 0\necho \"Revell Plugin not installed: Open a ticket naming DkGreen61.DkGrey93 at revell.ai/support or remove the plugin and install again.\" >&2\nexit 2",
+            "shell": "bash",
+            "timeout": 300
+          }
+        ]
       }
     ],
     "CwdChanged": [
